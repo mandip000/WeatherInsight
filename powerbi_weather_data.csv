@@ -1,0 +1,13 @@
+Date,Time,City,Country,Temperature,Feels Like,Humidity,Pressure,Wind Speed,Weather Condition
+2026-08-10,21:50:59,Kathmandu,NP,19.9,20.53,99,1008,0.88,Rain
+2026-08-10,21:51:08,Kathmandu,NP,19.9,20.53,99,1008,0.88,Rain
+2026-08-10,21:53:11,Janakpur Dham,NP,29.86,34.02,67,1002,0.93,Clouds
+2026-08-11,20:54:45,Kathmandu,NP,21.6,22.14,89,1006,0.3,Clouds
+2026-08-13,09:14:35,Kathmandu,NP,25.28,25.87,77,1007,0.59,Clouds
+2026-08-13,12:22:13,Kathmandu,NP,27.01,29.13,73,1005,0.73,Rain
+2026-08-13,14:00:26,Janakpur Dham,NP,34.87,41.87,54,1000,4.34,Clouds
+2026-08-14,23:14:07,Kathmandu,NP,23.12,24.1,100,1007,2.06,Rain
+2026-08-24,11:28:09,Janakpur Dham,NP,33.96,40.96,59,1003,6.96,Rain
+2026-08-24,11:34:57,Janakpur Dham,NP,33.96,40.96,59,1003,6.96,Rain
+2026-09-01,12:47:27,Kathmandu,NP,27.12,28.97,69,1007,1.54,Rain
+2026-09-26,09:53:16,Kathmandu,NP,20.96,21.28,83,1013,1.87,Clouds

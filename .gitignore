@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+weather_data.csv
+powerbi_weather_data.csv
+graphs/
+icon_cache/
