@@ -1,4 +1,6 @@
 .env
+.streamlit/secrets.toml
+venv/
 __pycache__/
 *.pyc
 weather_data.csv

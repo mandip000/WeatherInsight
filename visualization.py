@@ -7,7 +7,7 @@ also saved as a PNG into graphs/ via save_figure().
 
 import os
 import matplotlib
-matplotlib.use("TkAgg")
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import config

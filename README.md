@@ -1,79 +1,39 @@
 # WeatherInsight — Weather Data Analysis & Prediction System
 
-A Python desktop weather dashboard: real-time weather, 5-day forecast,
-air quality, historical trends, and a Linear Regression temperature
-predictor — with a sidebar-navigation, card-based UI.
+Streamlit web deployment of the original WeatherInsight desktop project.
 
 ## Features
+- Live weather conditions from OpenWeatherMap
+- Five-day forecast
+- Air-quality summary and PM2.5-based US AQI estimate
+- Historical observations and CSV download
+- Temperature, humidity and condition visualizations
+- Linear Regression demonstration with MAE evaluation
+- Power BI CSV export
 
-- **Dashboard**: current weather (real OpenWeatherMap icons), feels
-  like / humidity / pressure / wind / visibility / condition, 5-day
-  forecast, Air Quality Index (US EPA scale, calculated from PM2.5),
-  sunrise/sunset, calculated dew point, wind direction, and a recent
-  history feed
-- **History**: full searchable table of everything you've collected
-- **Visualizations**: temperature trend, humidity trend, and a
-  combined temperature-vs-humidity / condition-distribution dashboard
-- **ML Predictions**: Linear Regression model with MAE accuracy score
-  and an actual-vs-predicted graph
-- **Settings**: API key status and file locations at a glance
-- **About**: project + tech summary
-- Every search is saved to `weather_data.csv` and auto-exported to
-  `powerbi_weather_data.csv` for Power BI
+## Run locally
+1. Install Python 3.12.
+2. Create and activate a virtual environment.
+3. Install dependencies: `pip install -r requirements.txt`
+4. Copy `.env.example` to `.env` and add your OpenWeatherMap API key.
+5. Start the app: `streamlit run main.py`
 
-## Project Structure
+## Deploy on Streamlit Community Cloud
+1. Upload the contents of this folder to the root of your `mandip000/WeatherInsight` GitHub repository.
+2. In Streamlit Community Cloud, select that repository, branch `main`, and main file path `main.py`.
+3. In Advanced settings, choose Python 3.12 if the option is shown.
+4. Open the app's **Settings → Secrets** and add:
 
-```
-WeatherInsight/
-├── main.py               # GUI: sidebar + all dashboard pages
-├── weather_api.py        # OpenWeatherMap: current weather, forecast, air quality
-├── data_manager.py       # Pandas: save/load/clean CSV, dew point calc
-├── visualization.py      # Matplotlib graphs (temperature, humidity, analysis, prediction)
-├── ml_model.py            # Linear Regression prediction model
-├── air_quality.py          # PM2.5 -> US AQI (official EPA breakpoint formula)
-├── forecast_manager.py     # Groups 3-hour forecast data into daily summaries
-├── icons.py                 # Downloads & caches real OpenWeatherMap icons
-├── ui_widgets.py             # Card/sidebar-button/gauge helpers
-├── ui_dialogs.py              # Themed pop-up alerts
-├── weather_effects.py          # (unused by the new dashboard — kept from an earlier version)
-├── config.py                    # Settings + color theme
-├── requirements.txt
-├── .env / .env.example
-├── weather_data.csv / powerbi_weather_data.csv   # created automatically
-├── graphs/                                          # saved graph PNGs
-└── icon_cache/                                       # cached weather icons
+```toml
+API_KEY = "your_actual_openweathermap_api_key"
 ```
 
-## Installation
+5. Save the secret and reboot/redeploy the app.
 
-```
-pip install -r requirements.txt
-```
+**Important:** Never upload `.env`, API keys, or your local `venv` folder to GitHub. This prepared package excludes the uploaded `.env` and `venv`.
 
-## API Setup
+## Data persistence note
+The app writes `weather_data.csv` and `powerbi_weather_data.csv` while it runs. Streamlit Community Cloud's local filesystem is not guaranteed to persist across restarts or rebuilds. Download the history CSV from the History page if you need a copy.
 
-1. Get a free key at https://openweathermap.org/api
-2. Put it in `.env`:
-   ```
-   API_KEY=your_actual_key_here
-   ```
-
-## Running
-
-```
-python main.py
-```
-
-Search a city 2+ times for trend graphs, 5+ times for the ML model to train.
-
-## Notes on data sources
-
-- **5-Day Forecast** uses OpenWeatherMap's free forecast endpoint (their
-  7-day/One Call forecast requires a paid plan).
-- **Air Quality Index** uses OpenWeatherMap's free Air Pollution API,
-  converted to the familiar 0-500 US AQI scale using the official EPA
-  breakpoint formula for PM2.5.
-- **UV Index** isn't included — OpenWeatherMap retired the free UV
-  endpoint; it now requires their paid One Call 3.0 plan.
-- **Dew Point** is calculated locally with the Magnus formula from
-  temperature + humidity (not a raw API field).
+## Model limitation
+The Linear Regression model uses observation order as its input feature. It is a learning demonstration, not a scientifically reliable weather forecast.
