@@ -1,12 +1,25 @@
+
 """
 config.py — settings and the dashboard's color theme.
+Supports local .env and Streamlit Cloud Secrets.
 """
 import os
 from dotenv import load_dotenv
 
+# Load local environment variables (for desktop development)
 load_dotenv()
 
-API_KEY = os.getenv("API_KEY")
+# Read API key from local .env first
+API_KEY = os.getenv("API_KEY", "")
+
+# If no local key exists, try Streamlit Cloud Secrets
+if not API_KEY:
+    try:
+        import streamlit as st
+        API_KEY = st.secrets.get("API_KEY", "")
+    except Exception:
+        API_KEY = ""
+
 BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast"
 AIR_POLLUTION_URL = "https://api.openweathermap.org/data/2.5/air_pollution"
